@@ -240,6 +240,9 @@ anti-aliasing: `report.json` and the log say when the baselines were made with a
 
 ## Python 3.15 (2026-11-23)
 
-- **Server image on `python:3.15-slim`** (supersedes Dependabot #42). No pin in `COMServer/requirements.txt`
-  changes: every package installs on 3.15.2 as pinned. 35/35 server tests on 3.15.2, with the same warnings as
-  on 3.14.10 (`-W default`). The CI matrix gains 3.15 and keeps 3.11 and 3.14.
+- **Server image on `python:3.15-slim`** (supersedes Dependabot #42). One pin in `COMServer/requirements.txt`
+  changes: `PyYAML` 6.0.3 → 6.0.4, because 6.0.3 has no cp315 wheel (on 3.15 pip built it from the sdist with
+  unpinned build tools, without libyaml). With 6.0.4 every compiled package installs from a wheel on 3.15.2
+  (only the pure-Python `flask-swagger`, sdist-only on every Python, is built, as on 3.14) and
+  `yaml.__with_libyaml__` is `True`, as on 3.14. 35/35 server tests on 3.15.2, with the same warnings as on 3.14.10
+  (`-W default`). The CI matrix gains 3.15 and keeps 3.11 and 3.14.
