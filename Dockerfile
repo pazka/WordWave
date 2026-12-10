@@ -1,7 +1,7 @@
 # ---- build stage: WordWaveWeb (three.js word cloud, webpack.prod.js) ----
 # Mirrors gulp buildFront + renameFrontIndex: dist/index.html is also
 # published as data.html (the URL the installation loads on the live site).
-FROM node:26.13.1-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS wordwave-web
+FROM node:26.15.0-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS wordwave-web
 WORKDIR /front
 COPY WordWaveWeb/package.json WordWaveWeb/package-lock.json ./
 RUN npm ci
@@ -13,7 +13,7 @@ RUN npm run build && cp dist/index.html dist/data.html
 # published as admin.html. Until react-scripts 5.0.1 (2026-10) this reproduced the exact
 # live bundles (main.4b672ae3.js / main.62b37043.css); the rendered admin UI is unchanged
 # (see TESTING.md) and scripts/check-admin-bundle.sh guards its features.
-FROM node:26.13.1-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS admin-web
+FROM node:26.15.0-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS admin-web
 WORKDIR /admin
 COPY Speech2TextWeb/package.json Speech2TextWeb/package-lock.json ./
 RUN npm ci
