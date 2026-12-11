@@ -16,7 +16,7 @@ The server will broadcast all word modification to multiple clients which will d
 
 ## Visualisation : 
 
-?dark => Invert Black&White
+?light => white background, black words
 
 ?min=N => won't display words which occur less than N times
 
@@ -44,31 +44,16 @@ words/current -> meta + count
 
 # Build your own
 
-### DEV Requirements : 
-- python 3.9
-- docker
-- node
-- gulp
-- gzip
+The image is built by the root `Dockerfile` (two Node build stages for the fronts, a Python runtime for
+`COMServer/`). Requirements: docker.
 
-### PROD Requirements : 
-- docker
-- gzip
-
-### Build an image
-```cmd
-npm i
-gulp
+```sh
+docker build -t wordwave .
 ```
-The compressed file is in the dist folder
 
-### Deploy the image :
-
-- Copy and de-zip the build : `gzip -d wordwave.tar.gz`
-- Load in docker : `docker load < wordwave.tar`
-- Run in docker : `docker run -p <your_port>:80 wordwave`
-- To override the default credentials : `docker run -e LOGIN=<your_login> -e MDP=<your_mdp> -e secret=<your_secret> -p <your_port>:80 wordwave` or `docker start WordWave`
-
+How to test it: [TESTING.md](TESTING.md). How it runs on the hosh.it box (hardened compose, env vars,
+releases): [DEPLOY.md](DEPLOY.md) and `docker-compose.example.yml`. The server refuses to start without
+`LOGIN`, `MDP` and `SECRET` (see `.env.example`); there are no default credentials.
 
 # WIP
     
