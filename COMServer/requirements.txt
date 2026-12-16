@@ -11,8 +11,8 @@ h11==0.16.0
 itsdangerous==2.2.0
 Jinja2==3.1.6
 MarkupSafe==3.0.4
-python-engineio==4.15.1
-python-socketio==5.18.1
+python-engineio==4.15.2
+python-socketio==5.19.0
 PyYAML==6.0.4
 simple-websocket==1.1.0
 Werkzeug==3.1.9
